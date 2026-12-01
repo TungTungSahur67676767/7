@@ -1,0 +1,134 @@
+/*
+ * Небольшие собственные стили.
+ * Сетка, отступы и адаптивность в основном сделаны классами Bootstrap.
+ */
+
+html {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #212529;
+    background-color: #f4f6f8;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.site-header,
+.site-footer {
+    width: 100%;
+    background-color: #6fa0d0;
+}
+
+.site-header {
+    border-bottom: 3px solid #4e79a7;
+}
+
+.site-footer {
+    border-top: 3px solid #4e79a7;
+}
+
+.site-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.site-header .nav-link {
+    border-radius: 4px;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+    text-decoration: none;
+}
+
+.map-image {
+    display: block;
+    max-width: 100%;
+}
+
+.table-caption {
+    padding-top: 0;
+    color: #212529;
+    font-size: 1rem;
+    font-weight: 700;
+    caption-side: top;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gallery-window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+.gallery-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .gallery-track img {
+        flex-basis: 33.333333%;
+        width: 33.333333%;
+    }
+}
+
+@media (min-width: 768px) {
+    .site-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .site-title {
+        font-size: 24px;
+    }
+}

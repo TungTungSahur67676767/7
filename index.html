@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Задание 7 — Калькулятор и галерея</title>
+
+    <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script src="calculator.js" defer></script>
+    <script src="gallery.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container-fluid px-3 px-md-4 py-3">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-auto order-2 order-md-1 text-center text-md-left mb-3 mb-md-0">
+                    <a href="https://kubsu.ru/" aria-label="Перейти на сайт КубГУ">
+                        <img
+                            id="logo"
+                            class="site-logo img-fluid rounded"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlzfjghDH0KZ26v1ESuxL5TmeENyCLX6-Bijc9av9Nzw&s=10"
+                            alt="Логотип сайта"
+                        >
+                    </a>
+                </div>
+
+                <div class="col-12 col-md order-1 order-md-2 text-center text-md-left mb-3 mb-md-0">
+                    <p class="site-title mb-0">Калькулятор услуг</p>
+                </div>
+
+                <nav class="col-12 col-md-auto order-3" aria-label="Основная навигация">
+                    <ul class="nav flex-column flex-md-row justify-content-center justify-content-md-end">
+                        <li class="nav-item">
+                            <a class="nav-link text-white px-2" href="index.html" aria-current="page">Главная</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-3 py-md-4">
+        <h1 id="about" class="h2 mb-4">ЗАДАНИЕ 7 — Калькулятор и галерея</h1>
+
+        <div class="row">
+            <section class="col-12 mb-4">
+                <div class="border rounded bg-white p-4">
+                    <h2 class="h4 mb-4">Конфигуратор услуги</h2>
+
+                    <form action="#" method="post" onsubmit="return false;">
+                        <!-- Количество -->
+                        <div class="form-group">
+                            <label for="quantity">
+                                <strong>Количество услуг:</strong>
+                            </label>
+                            <input class="form-control" type="text" id="quantity" name="quantity" placeholder="Введите количество" value="1">
+                        </div>
+
+                        <!-- Тип услуги (радиокнопки) -->
+                        <div class="form-group">
+                            <label>
+                                <strong>Тип услуги:</strong>
+                            </label>
+                            <div class="ml-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="service1" name="serviceType" value="1" checked>
+                                    <label class="form-check-label" for="service1">
+                                        Услуга 1 (100 руб)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="service2" name="serviceType" value="2">
+                                    <label class="form-check-label" for="service2">
+                                        Услуга 2 (200 руб)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="service3" name="serviceType" value="3">
+                                    <label class="form-check-label" for="service3">
+                                        Услуга 3 (150 руб)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Опции (select) - видна только для услуги 2 -->
+                        <div class="form-group" id="optionsGroup" hidden>
+                            <label for="serviceOptions">
+                                <strong>Опции услуги:</strong>
+                            </label>
+                            <select class="form-control" id="serviceOptions" name="serviceOptions">
+                                <option value="">— Без опции —</option>
+                                <option value="opt1">Опция 1 (+50 руб)</option>
+                                <option value="opt2">Опция 2 (+75 руб)</option>
+                                <option value="opt3">Опция 3 (+30 руб)</option>
+                            </select>
+                        </div>
+
+                        <!-- Свойства (чекбокс) - видна только для услуги 3 -->
+                        <div class="form-group" id="propertyGroup" hidden>
+                            <label>
+                                <strong>Дополнительное свойство:</strong>
+                            </label>
+                            <div class="ml-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="property1" name="property1">
+                                    <label class="form-check-label" for="property1">
+                                        Свойство 1 (+25 руб)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="property2" name="property2">
+                                    <label class="form-check-label" for="property2">
+                                        Свойство 2 (+40 руб)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Вывод итоговой цены -->
+                    <div class="mt-4 pt-3 border-top">
+                        <h3 class="h5 mb-3" id="servicePrice">Выберите услугу</h3>
+                        <div id="priceDetails" class="alert alert-info" hidden></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <section class="border rounded bg-white p-3 mb-4" aria-label="Галерея изображений">
+            <h2 class="h4 mb-3">Галерея</h2>
+            <div class="gallery-controls">
+                <button type="button" class="btn btn-primary" id="galleryPrev" aria-label="Предыдущая страница">←</button>
+                <div class="gallery-window">
+                    <div class="gallery-track" id="galleryTrack">
+                        <img src="images/landscape-1.svg" alt="Горный пейзаж 1">
+                        <img src="images/landscape-2.svg" alt="Горный пейзаж 2">
+                        <img src="images/landscape-3.svg" alt="Горный пейзаж 3">
+                        <img src="images/landscape-4.svg" alt="Горный пейзаж 4">
+                        <img src="images/landscape-5.svg" alt="Горный пейзаж 5">
+                        <img src="images/landscape-6.svg" alt="Горный пейзаж 6">
+                        <img src="images/landscape-7.svg" alt="Горный пейзаж 7">
+                        <img src="images/landscape-8.svg" alt="Горный пейзаж 8">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary" id="galleryNext" aria-label="Следующая страница">→</button>
+            </div>
+            <p class="text-center mt-3 mb-0" id="galleryPager" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer text-white text-center py-3 mt-auto">
+        <div class="container-fluid px-3">
+            <p class="mb-0">(c) ПИ22 — Задание 7</p>
+        </div>
+    </footer>
+</body>
+
+</html>

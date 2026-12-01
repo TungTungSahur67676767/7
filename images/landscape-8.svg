@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-label="Пейзаж 8">
+<rect width="600" height="400" fill="#d3e6ac"/>
+<circle cx="71" cy="95" r="50" fill="#fff4c4"/>
+<path d="M0 295 L160 105 L320 295 Z M180 300 L420 85 L600 300 Z" fill="#9abf86"/>
+<path d="M0 335 L130 215 L290 340 Z M220 340 L465 170 L600 340 Z" fill="#668d6d"/>
+<path d="M0 330 Q150 285 300 335 T600 325 V400 H0 Z" fill="#9abf86"/>
+</svg>
